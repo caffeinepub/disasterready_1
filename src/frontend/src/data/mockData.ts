@@ -1,0 +1,297 @@
+import {
+  IncidentType,
+  ResourceCategory,
+  ResourceStatus,
+  SeverityType,
+  StatusType,
+  VolunteerStatus,
+} from "../backend";
+
+export const mockIncidents = [
+  {
+    id: BigInt(1),
+    name: "Riverside District Flash Flood",
+    incidentType: IncidentType.flood,
+    severity: SeverityType.critical,
+    location: "Riverside District, Zone 4",
+    status: StatusType.active,
+    description:
+      "Severe flash flooding affecting residential areas. Multiple streets submerged, evacuation in progress.",
+    timestamp: BigInt(Date.now() - 3600000),
+  },
+  {
+    id: BigInt(2),
+    name: "Northgate Industrial Fire",
+    incidentType: IncidentType.fire,
+    severity: SeverityType.high,
+    location: "Northgate Industrial Park, Sector B",
+    status: StatusType.active,
+    description:
+      "Chemical warehouse fire with potential toxic smoke. Evacuation radius of 500m established.",
+    timestamp: BigInt(Date.now() - 7200000),
+  },
+  {
+    id: BigInt(3),
+    name: "Mountain Ridge Earthquake Aftershocks",
+    incidentType: IncidentType.earthquake,
+    severity: SeverityType.medium,
+    location: "Mountain Ridge, Northern Sector",
+    status: StatusType.contained,
+    description:
+      "Magnitude 5.2 earthquake with ongoing aftershocks. Building inspections underway.",
+    timestamp: BigInt(Date.now() - 86400000),
+  },
+  {
+    id: BigInt(4),
+    name: "Coastal Highway Mudslide",
+    incidentType: IncidentType.other,
+    severity: SeverityType.high,
+    location: "Coastal Highway, Mile 47-52",
+    status: StatusType.contained,
+    description:
+      "Heavy rains triggered mudslide blocking major arterial road. Cleanup operation active.",
+    timestamp: BigInt(Date.now() - 172800000),
+  },
+  {
+    id: BigInt(5),
+    name: "Downtown Wildfire Perimeter",
+    incidentType: IncidentType.fire,
+    severity: SeverityType.critical,
+    location: "Westfield Suburb, Grid 7",
+    status: StatusType.active,
+    description:
+      "Rapidly spreading wildfire. Air tankers deployed. 2,000 residents under evacuation order.",
+    timestamp: BigInt(Date.now() - 1800000),
+  },
+  {
+    id: BigInt(6),
+    name: "Port District Hurricane Damage",
+    incidentType: IncidentType.hurricane,
+    severity: SeverityType.medium,
+    location: "Port District, Wharf Areas",
+    status: StatusType.resolved,
+    description:
+      "Post-hurricane debris clearance. Infrastructure assessment completed, recovery phase active.",
+    timestamp: BigInt(Date.now() - 432000000),
+  },
+];
+
+export const mockResources = [
+  {
+    id: BigInt(1),
+    name: "Water Tanker Unit Alpha",
+    category: ResourceCategory.water,
+    quantity: BigInt(5),
+    status: ResourceStatus.deployed,
+    incidentId: BigInt(1),
+  },
+  {
+    id: BigInt(2),
+    name: "Water Purification System",
+    category: ResourceCategory.water,
+    quantity: BigInt(3),
+    status: ResourceStatus.available,
+    incidentId: undefined,
+  },
+  {
+    id: BigInt(3),
+    name: "Emergency Water Packs",
+    category: ResourceCategory.water,
+    quantity: BigInt(500),
+    status: ResourceStatus.available,
+    incidentId: undefined,
+  },
+  {
+    id: BigInt(4),
+    name: "Field Medical Unit",
+    category: ResourceCategory.medical,
+    quantity: BigInt(4),
+    status: ResourceStatus.deployed,
+    incidentId: BigInt(2),
+  },
+  {
+    id: BigInt(5),
+    name: "Trauma Care Kits",
+    category: ResourceCategory.medical,
+    quantity: BigInt(120),
+    status: ResourceStatus.available,
+    incidentId: undefined,
+  },
+  {
+    id: BigInt(6),
+    name: "Defibrillator Units",
+    category: ResourceCategory.medical,
+    quantity: BigInt(15),
+    status: ResourceStatus.available,
+    incidentId: undefined,
+  },
+  {
+    id: BigInt(7),
+    name: "Emergency Shelter Tents",
+    category: ResourceCategory.shelter,
+    quantity: BigInt(80),
+    status: ResourceStatus.deployed,
+    incidentId: BigInt(1),
+  },
+  {
+    id: BigInt(8),
+    name: "Portable Housing Units",
+    category: ResourceCategory.shelter,
+    quantity: BigInt(20),
+    status: ResourceStatus.available,
+    incidentId: undefined,
+  },
+  {
+    id: BigInt(9),
+    name: "Thermal Blankets",
+    category: ResourceCategory.shelter,
+    quantity: BigInt(300),
+    status: ResourceStatus.available,
+    incidentId: undefined,
+  },
+  {
+    id: BigInt(10),
+    name: "Heavy Rescue Vehicles",
+    category: ResourceCategory.equipment,
+    quantity: BigInt(8),
+    status: ResourceStatus.deployed,
+    incidentId: BigInt(5),
+  },
+  {
+    id: BigInt(11),
+    name: "Generators (Industrial)",
+    category: ResourceCategory.equipment,
+    quantity: BigInt(12),
+    status: ResourceStatus.available,
+    incidentId: undefined,
+  },
+  {
+    id: BigInt(12),
+    name: "Drone Surveillance Units",
+    category: ResourceCategory.equipment,
+    quantity: BigInt(6),
+    status: ResourceStatus.deployed,
+    incidentId: BigInt(3),
+  },
+];
+
+export const mockVolunteers = [
+  {
+    id: BigInt(1),
+    name: "Sarah Chen",
+    skills: ["First Aid", "Search & Rescue"],
+    contactInfo: "sarah.chen@relief.org",
+    status: VolunteerStatus.deployed,
+    assignedIncident: BigInt(1),
+    principal: "" as any,
+  },
+  {
+    id: BigInt(2),
+    name: "Marcus Williams",
+    skills: ["Medical", "Trauma Care"],
+    contactInfo: "m.williams@medcore.org",
+    status: VolunteerStatus.deployed,
+    assignedIncident: BigInt(2),
+    principal: "" as any,
+  },
+  {
+    id: BigInt(3),
+    name: "Elena Rodriguez",
+    skills: ["Logistics", "Communication"],
+    contactInfo: "erodriguez@relief.net",
+    status: VolunteerStatus.available,
+    assignedIncident: undefined,
+    principal: "" as any,
+  },
+  {
+    id: BigInt(4),
+    name: "James O'Brien",
+    skills: ["Heavy Machinery", "Structural"],
+    contactInfo: "jobrien@rescue.com",
+    status: VolunteerStatus.available,
+    assignedIncident: undefined,
+    principal: "" as any,
+  },
+  {
+    id: BigInt(5),
+    name: "Priya Patel",
+    skills: ["Medical", "Pediatrics"],
+    contactInfo: "ppatel@healthcare.org",
+    status: VolunteerStatus.deployed,
+    assignedIncident: BigInt(5),
+    principal: "" as any,
+  },
+  {
+    id: BigInt(6),
+    name: "David Kim",
+    skills: ["IT", "Communications"],
+    contactInfo: "dkim@techrelief.org",
+    status: VolunteerStatus.unavailable,
+    assignedIncident: undefined,
+    principal: "" as any,
+  },
+  {
+    id: BigInt(7),
+    name: "Fatima Al-Hassan",
+    skills: ["Translation", "Community"],
+    contactInfo: "falhassan@relief.org",
+    status: VolunteerStatus.available,
+    assignedIncident: undefined,
+    principal: "" as any,
+  },
+];
+
+export const mockReports = [
+  {
+    id: BigInt(1),
+    title: "Initial Flood Assessment — Riverside District",
+    content:
+      "Rapid assessment team deployed at 0600hrs. Water levels rising at approximately 15cm/hour. Primary evacuation routes: Bridge St and Highway 7 remain passable. Recommend immediate deployment of 3 additional water tankers. Community center on Oak Ave established as primary shelter point with capacity for 400 persons.",
+    incidentId: BigInt(1),
+    submittedBy: "" as any,
+    timestamp: BigInt(Date.now() - 3000000),
+  },
+  {
+    id: BigInt(2),
+    title: "Northgate Fire Chemical Hazard Report",
+    content:
+      "Chemical analysis of smoke plume identified presence of chlorine compounds. All personnel to use Level B protection. Air monitoring stations established at 6 perimeter points. Hospital on standby for potential respiratory cases. Current wind direction NW at 12 knots — evacuation zone adjusted to 750m southeast.",
+    incidentId: BigInt(2),
+    submittedBy: "" as any,
+    timestamp: BigInt(Date.now() - 5400000),
+  },
+  {
+    id: BigInt(3),
+    title: "Earthquake Structural Damage Survey",
+    content:
+      "Preliminary survey of 127 structures in affected zone. Results: 8 structures condemned (red tag), 23 restricted use (yellow tag), 96 safe for occupancy (green tag). Water main break on Elm Street repaired. Gas line inspection ongoing in sectors 4-7. No fatalities confirmed, 12 injuries treated and released.",
+    incidentId: BigInt(3),
+    submittedBy: "" as any,
+    timestamp: BigInt(Date.now() - 82000000),
+  },
+  {
+    id: BigInt(4),
+    title: "Wildfire Perimeter Status Update",
+    content:
+      "Fire perimeter has grown to 3,400 acres. Air tanker drops achieved 60% containment on southern flank. Northern spread continues — wind shift expected at 1800hrs may improve conditions. Additional strike teams requested from neighboring districts. Mandatory evacuation extended to include Westfield Heights subdivision (additional 800 residents).",
+    incidentId: BigInt(5),
+    submittedBy: "" as any,
+    timestamp: BigInt(Date.now() - 900000),
+  },
+  {
+    id: BigInt(5),
+    title: "Resource Deployment Summary — Week 3",
+    content:
+      "Weekly resource utilization report. Water purification units operating at 94% capacity. Medical supply inventory at 67% — resupply order placed. Generator fuel reserves at 40% — immediate resupply required. Volunteer fatigue levels high in medical teams — rotation schedule updated. Overall incident management effectiveness rated 7.8/10.",
+    incidentId: undefined,
+    submittedBy: "" as any,
+    timestamp: BigInt(Date.now() - 259200000),
+  },
+];
+
+export const mockStats = {
+  activeIncidents: BigInt(3),
+  deployedPersonnel: BigInt(147),
+  activeResources: BigInt(26),
+  availableVolunteers: BigInt(3),
+};
